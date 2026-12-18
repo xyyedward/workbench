@@ -1,0 +1,62 @@
+{
+  "name": "workbench",
+  "productName": "今日工作台",
+  "version": "2.5.0",
+  "description": "今日工作台 · 本地桌面版",
+  "main": "main.js",
+  "scripts": {
+    "test": "node --test test/model.test.js test/views.test.js test/main-data.test.js test/ics.test.js",
+    "start": "electron .",
+    "dist": "node node_modules/electron-builder/cli.js --win nsis --x64",
+    "dist:portable": "node node_modules/electron-builder/cli.js --win portable --x64"
+  },
+  "author": "",
+  "license": "MIT",
+  "build": {
+    "appId": "com.workbench.daily",
+    "productName": "今日工作台",
+    "asar": true,
+    "compression": "maximum",
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "使用指南.md",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "Workbench-Setup-${version}.exe",
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "今日工作台",
+      "uninstallDisplayName": "今日工作台 ${version}",
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0"
+  }
+}
